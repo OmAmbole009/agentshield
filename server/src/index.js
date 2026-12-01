@@ -1,7 +1,12 @@
 const config = require('./config/env');
 const { createApp } = require('./app');
 
-const { app } = createApp();
+const { seedDatabase } = require('./db/seed');
+
+const { app, db } = createApp();
+
+// Fresh databases start empty; seed demo data so every feature works on first run.
+if (!db.prepare('SELECT 1 FROM customers LIMIT 1').get()) seedDatabase(db);
 
 const server = app.listen(config.port, () => {
   console.log(`=======================================================`);
