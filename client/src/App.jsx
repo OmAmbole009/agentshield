@@ -8,6 +8,7 @@ import AuditExplorer from './views/AuditExplorer';
 import ProviderUsage from './views/ProviderUsage';
 import SecurityTestLab from './views/SecurityTestLab';
 import CustomerSupportAgent from './views/CustomerSupportAgent';
+import SecurityCopilot from './views/SecurityCopilot';
 import SupportConversation from './views/SupportConversation';
 
 export default function App() {
@@ -90,7 +91,8 @@ export default function App() {
     policies: 'Security policies',
     audit: 'Decision and audit history',
     provider: 'AI provider settings',
-    testlab: 'Run security checks'
+    testlab: 'Run security checks',
+    copilot: 'Ask the Security Copilot'
   };
 
   return (
@@ -163,6 +165,8 @@ export default function App() {
               onRefresh={fetchAllData}
             />
           )}
+
+          {activeTab === 'copilot' && <SecurityCopilot currentUser={currentUser} />}
 
           {activeTab === 'testlab' && (
             <SecurityTestLab

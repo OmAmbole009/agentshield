@@ -8,13 +8,15 @@ import {
   Coins,
   FlaskConical,
   UserCheck,
-  Headphones
+  Headphones,
+  Sparkles
 } from 'lucide-react';
 
 export default function Sidebar({ activeTab, setActiveTab, currentUser }) {
   const navItems = [
     { id: 'overview', label: 'Demo guide', icon: Activity },
     { id: 'playground', label: 'Try an action', icon: Terminal },
+    { id: 'copilot', label: 'Security Copilot', icon: Sparkles },
     { id: 'testlab', label: 'Security checks', icon: FlaskConical },
     { id: 'audit', label: 'Audit history', icon: FileSearch },
     { id: 'policies', label: 'Policies', icon: Sliders },

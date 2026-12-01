@@ -15,6 +15,7 @@ const { BudgetGuard } = require('./providers/budgetGuard');
 const { createGnaniAdapter } = require('./providers/gnani/gnaniAdapter');
 const { SecurityGateway } = require('./gateway/securityGateway');
 
+const { askCopilot } = require('./rag/copilot');
 const { authMiddleware } = require('./api/middleware/authMiddleware');
 const { errorHandler, rateLimiter } = require('./api/middleware/errorHandler');
 
@@ -95,6 +96,14 @@ function createApp(customDb = null, { useLiveProviders = config.gnani.enabled, g
   app.use('/api/accounts', createAccountRouter({ bankingService, db }));
   app.use('/api/scenarios', createScenariosRouter({ securityGateway, bankingService, db }));
   app.use('/api/support', createSupportRouter({ customerSupportService, securityGateway, db, auditLogger, gnaniAdapter }));
+
+  app.post('/api/copilot/ask', async (req, res, next) => {
+    try {
+      const question = String(req.body?.question || '').trim().slice(0, 500);
+      if (!question) return res.status(400).json({ success: false, error: 'A question is required.' });
+      res.json({ success: true, ...(await askCopilot({ db, user: req.user, question })) });
+    } catch (err) { next(err); }
+  });
 
   // Keep missing API paths machine-readable instead of falling through to an HTML 404.
   app.use('/api', (req, res) => {
